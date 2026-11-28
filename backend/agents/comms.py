@@ -104,8 +104,11 @@ def handle_owner_message(text: str) -> dict:
             "capital": "Theek hai, isko aapka capital introduction maan ke book kar diya. GST nahi lagega.",
             "sale": "Ok, isko sale maan ke ₹3,814 GST jod diya hai. Agli baar bill zaroor banaiye 🙏",
         }
-        parsed = OwnerReply(reply=replies.get(kind, "Dhanyavaad! Hamare CA aapko thodi der me call karenge."),
-                            unexplained_credit_is=kind if open_credit else None)
+        if kind and not open_credit:
+            reply = "Ye pehle hi note kar liya hai 👍 Kuch aur ho toh bataiye."
+        else:
+            reply = replies.get(kind, "Dhanyavaad! Hamare CA aapko thodi der me call karenge.")
+        parsed = OwnerReply(reply=reply, unexplained_credit_is=kind if open_credit else None)
     whatsapp("munim", parsed.reply)
     resolved = None
     if open_credit and parsed.unexplained_credit_is:

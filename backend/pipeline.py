@@ -56,6 +56,8 @@ def ingest_upload(filename: str, data: bytes):
         rec = bookkeeper.book_invoice(doc)
         if rec is None and not text:
             whatsapp("munim", "Photo mil gayi 👍 Hamare CA isko check karke book kar denge.")
+        elif rec and rec["status"] == "duplicate":
+            whatsapp("munim", f"Ye {rec['supplier']} wala bill pehle hi mil gaya tha 👍 Dobara book nahi kiya.")
         elif rec and rec["status"] == "booked":
             whatsapp("munim", f"Mil gaya! {rec['supplier']} ka bill book ho gaya. "
                               f"{gst.inr(rec['cgst'] + rec['sgst'] + rec['igst'])} ka credit pakka 👍")
