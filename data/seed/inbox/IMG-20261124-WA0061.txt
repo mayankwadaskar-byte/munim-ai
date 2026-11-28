@@ -1,0 +1,14 @@
+TECHWORLD RETAIL
+Koramangala, Bengaluru
+GSTIN: 29AAICT8890F1ZN
+TAX INVOICE                     Inv No: TWR/KA/55120
+Date: 24-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  Laptop Core i7 16GB          HSN 8471  1 x 85,000.00 = 85,000.00
+-------------------------------------------------
+Taxable Value : 85,000.00
+IGST @ 18% : 15,300.00
+GRAND TOTAL   : 100,300.00
+Thank you for your business!

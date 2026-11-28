@@ -1,0 +1,14 @@
+BHARAT LOGISTICS PVT LTD
+Okhla Phase II, New Delhi
+GSTIN: 07AAGCB4471N1ZB
+TAX INVOICE                     Inv No: BL/NOV/3321
+Date: 16-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  Freight Mumbai-Pune Nov (GTA) HSN 9965  1 x 100,000.00 = 100,000.00
+-------------------------------------------------
+Taxable Value : 100,000.00
+IGST @ 12% : 12,000.00
+GRAND TOTAL   : 112,000.00
+Thank you for your business!

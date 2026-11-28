@@ -1,0 +1,15 @@
+DECCAN CABLES PVT LTD
+Bhosari MIDC, Pune
+GSTIN: 27AACCD5512R1ZB
+TAX INVOICE                     Inv No: DC/1123
+Date: 14-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  HDMI Cable 2m                HSN 8544  400 x 100.00 = 40,000.00
+-------------------------------------------------
+Taxable Value : 40,000.00
+CGST @ 9% : 3,600.00
+SGST @ 9% : 3,600.00
+GRAND TOTAL   : 47,200.00
+Thank you for your business!

@@ -1,0 +1,15 @@
+GANESH ELECTRICALS
+Shivaji Nagar, Pune
+GSTIN: 27AGEPG8087H1Z2
+TAX INVOICE                     Inv No: GE-2026-331
+Date: 20-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  Extension Board 6 socket     HSN 8536  60 x 200.00 = 12,000.00
+-------------------------------------------------
+Taxable Value : 12,000.00
+CGST @ 9% : 1,080.00
+SGST @ 9% : 1,080.00
+GRAND TOTAL   : 14,160.00
+Thank you for your business!

@@ -1,0 +1,120 @@
+{
+  "gstin": "27AAPFS4821K1ZP",
+  "rtnprd": "112026",
+  "docdata": {
+    "b2b": [
+      {
+        "ctin": "27AABFV2231M1Z4",
+        "trdnm": "VIJAY DISTRIBUTORS",
+        "inv": [
+          {
+            "inum": "VD/2611/0412",
+            "dt": "08-11-2026",
+            "txval": 120000,
+            "camt": 10800,
+            "samt": 10800,
+            "iamt": 0
+          }
+        ]
+      },
+      {
+        "ctin": "24BCKPK7781Q1ZP",
+        "trdnm": "KIRAN MOBILE ACCESSORIES",
+        "inv": [
+          {
+            "inum": "KMA-889",
+            "dt": "11-11-2026",
+            "txval": 45000,
+            "camt": 0,
+            "samt": 0,
+            "iamt": 8100
+          }
+        ]
+      },
+      {
+        "ctin": "27AACCD5512R1ZB",
+        "trdnm": "DECCAN CABLES PVT LTD",
+        "inv": [
+          {
+            "inum": "DC/1123",
+            "dt": "14-11-2026",
+            "txval": 35000,
+            "camt": 3150,
+            "samt": 3150,
+            "iamt": 0
+          }
+        ]
+      },
+      {
+        "ctin": "27AGEPG9087H1Z2",
+        "trdnm": "GANESH ELECTRICALS",
+        "inv": [
+          {
+            "inum": "GE-2026-331",
+            "dt": "20-11-2026",
+            "txval": 12000,
+            "camt": 1080,
+            "samt": 1080,
+            "iamt": 0
+          }
+        ]
+      },
+      {
+        "ctin": "27AAKFH6620B1ZN",
+        "trdnm": "HOTEL SHREYAS",
+        "inv": [
+          {
+            "inum": "HS/R/88412",
+            "dt": "21-11-2026",
+            "txval": 3200,
+            "camt": 80,
+            "samt": 80,
+            "iamt": 0
+          }
+        ]
+      },
+      {
+        "ctin": "27AVKPK1209D1ZX",
+        "trdnm": "KULKARNI PROPERTIES",
+        "inv": [
+          {
+            "inum": "KP/RENT/NOV26",
+            "dt": "01-11-2026",
+            "txval": 25000,
+            "camt": 2250,
+            "samt": 2250,
+            "iamt": 0
+          }
+        ]
+      },
+      {
+        "ctin": "29AAICT8890F1ZN",
+        "trdnm": "TECHWORLD RETAIL",
+        "inv": [
+          {
+            "inum": "TWR/KA/55120",
+            "dt": "24-11-2026",
+            "txval": 85000,
+            "camt": 0,
+            "samt": 0,
+            "iamt": 15300
+          }
+        ]
+      },
+      {
+        "ctin": "07AAGCB4471N1ZB",
+        "trdnm": "BHARAT LOGISTICS PVT LTD",
+        "inv": [
+          {
+            "inum": "BL/NOV/3321",
+            "dt": "16-11-2026",
+            "txval": 100000,
+            "camt": 0,
+            "samt": 0,
+            "iamt": 12000
+          }
+        ]
+      }
+    ]
+  }
+}

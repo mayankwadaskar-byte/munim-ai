@@ -1,0 +1,37 @@
+{
+  "client": {
+    "name": "Sharma Electronics",
+    "owner": "Rajesh Sharma",
+    "owner_phone": "+91 98220 41xxx",
+    "gstin": "27AAPFS4821K1ZP",
+    "state": "27",
+    "city": "Pune",
+    "language": "hi",
+    "period": "2026-11",
+    "plan": "Munim Monthly - Rs 999"
+  },
+  "history": {
+    "2026-08": {
+      "gstr1_tax": 102300,
+      "gstr3b_tax": 96900,
+      "credit_notes": [
+        {
+          "no": "CN/08/014",
+          "date": "28-08-2026",
+          "customer": "Patil Home Appliances",
+          "customer_gstin": "27ABMPP5521C1ZQ",
+          "taxable": 30000,
+          "tax": 5400,
+          "reason": "Return of 2 damaged LED TVs",
+          "reported_in_3b": "2026-08",
+          "reported_in_gstr1": "2026-09 (amendment table 9B)"
+        }
+      ]
+    },
+    "known_parties": {
+      "RAHUL S": null,
+      "MSEDCL": "Electricity (no GST)"
+    }
+  },
+  "ganesh_correct_gstin": "27AGEPG9087H1Z2"
+}

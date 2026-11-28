@@ -1,0 +1,15 @@
+KULKARNI PROPERTIES
+Deccan Gymkhana, Pune
+GSTIN: 27AVKPK1209D1ZX
+TAX INVOICE                     Inv No: KP/RENT/NOV26
+Date: 01-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  Shop rent - November 2026    HSN 9972  1 x 25,000.00 = 25,000.00
+-------------------------------------------------
+Taxable Value : 25,000.00
+CGST @ 9% : 2,250.00
+SGST @ 9% : 2,250.00
+GRAND TOTAL   : 29,500.00
+Thank you for your business!

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munim AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1b1d1f; --muted:#6b7075; --line:#e6e3dc;
+  --brand:#0f5c4c; --brand-ink:#ffffff; --brand-soft:#e3f0ec;
+  --good:#1f7a4d; --good-soft:#e5f4ec; --warn:#a15c00; --warn-soft:#fdf1dc;
+  --bad:#b3261e; --bad-soft:#fbe6e4; --info:#2f5aa8; --info-soft:#e7eefb;
+  --wa-bg:#efe7dd; --wa-in:#ffffff; --wa-out:#d9fdd3; --wa-head:#0f5c4c;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121414; --panel:#1b1e1e; --ink:#ecebe8; --muted:#9aa09f; --line:#2b2f2f;
+  --brand:#3fb58f; --brand-ink:#08130f; --brand-soft:#173029;
+  --good:#5cc98d; --good-soft:#15291e; --warn:#e9a74a; --warn-soft:#2e2414;
+  --bad:#f08a80; --bad-soft:#331a18; --info:#86a9ec; --info-soft:#18223a;
+  --wa-bg:#0e1514; --wa-in:#1f2a28; --wa-out:#124a3b; --wa-head:#1a3a32; --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#121414; --panel:#1b1e1e; --ink:#ecebe8; --muted:#9aa09f; --line:#2b2f2f;
+  --brand:#3fb58f; --brand-ink:#08130f; --brand-soft:#173029;
+  --good:#5cc98d; --good-soft:#15291e; --warn:#e9a74a; --warn-soft:#2e2414;
+  --bad:#f08a80; --bad-soft:#331a18; --info:#86a9ec; --info-soft:#18223a;
+  --wa-bg:#0e1514; --wa-in:#1f2a28; --wa-out:#124a3b; --wa-head:#1a3a32; --shadow:none;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo .mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:15px}
+.logo small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.client{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted)}
+.client b{color:var(--ink);font-weight:600}
+.spacer{flex:1}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:600}
+.b-claude{background:var(--info-soft);color:var(--info)} .b-rules{background:var(--warn-soft);color:var(--warn)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+main{padding:16px 20px 32px;max-width:1600px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:500}
+.kpi .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.good .v{color:var(--good)} .kpi.warn .v{color:var(--warn)} .kpi.hero{border-color:var(--brand);background:var(--brand-soft)}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.step{flex:1;min-width:110px;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px}
+.step .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.step.done{color:var(--ink)} .step.done .dot{background:var(--good)}
+.step.active{color:var(--brand);border-color:var(--brand)} .step.active .dot{background:var(--brand);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.panel h3{margin:0;padding:12px 14px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.panel h3 .count{margin-left:auto;font-weight:500;color:var(--muted)}
+/* WhatsApp */
+.wa-head{background:var(--wa-head);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-weight:700}
+.wa-head small{display:block;opacity:.8;font-size:11.5px}
+.wa{background:var(--wa-bg);height:560px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:86%;padding:7px 10px;border-radius:9px;white-space:pre-wrap;font-size:13.3px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.client{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+.msg.munim{align-self:flex-start;background:var(--wa-in);border-top-left-radius:2px}
+.msg .who{font-size:11px;font-weight:700;color:var(--brand);margin-bottom:2px}
+.att{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.att span{font-size:11px;background:#0000000d;padding:2px 6px;border-radius:4px}
+.wa-in{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);background:var(--panel)}
+.wa-in input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--bg);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 8px;background:var(--panel)}
+.chip{font-size:12px;border:1px dashed var(--line);background:none;color:var(--muted);border-radius:999px;padding:4px 10px}
+.chip:hover{color:var(--ink);border-color:var(--muted)}
+/* feed */
+.feed{height:640px;overflow-y:auto;padding:6px 0}
+.ev{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 14px;border-left:3px solid transparent;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.ev .ag{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;padding-top:1px}
+.ev.good{border-left-color:var(--good)} .ev.warn{border-left-color:var(--warn)} .ev.error{border-left-color:var(--bad)}
+.ev .eng{font-size:10.5px;color:var(--info);margin-left:6px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+/* tabs */
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:11px 14px;border:none;background:none;color:var(--muted);font-weight:600;font-size:13px;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-bottom-color:var(--brand)}
+.tab .n{background:var(--warn);color:#fff;border-radius:999px;padding:0 6px;font-size:11px;margin-left:4px}
+.tabbody{height:640px;overflow-y:auto;padding:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.card.resolved{opacity:.6}
+.card .top{display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--warn-soft);color:var(--warn)}
+.tag.ok{background:var(--good-soft);color:var(--good)} .tag.i{background:var(--info-soft);color:var(--info)}
+.card .t{font-weight:600}
+.card .d{color:var(--muted);font-size:13px;margin:4px 0 8px;white-space:pre-wrap}
+.card .why{font-size:12.5px;background:var(--brand-soft);padding:6px 9px;border-radius:6px;margin-bottom:8px}
+.card .opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:6px 10px;font-size:12.5px;font-weight:500}
+.opt.rec{border-color:var(--brand);color:var(--brand);font-weight:600}
+.opt.rec::after{content:" ★"}
+.opt.chosen{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.amt{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+details pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;font-size:12px;max-height:320px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:-12px;background:var(--panel)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:11px;padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--good-soft);color:var(--good)} .p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-bad{background:var(--bad-soft);color:var(--bad)} .p-i{background:var(--info-soft);color:var(--info)}
+.sec{font-weight:700;margin:14px 0 6px;font-size:13px}
+.sec:first-child{margin-top:0}
+.calc{display:grid;grid-template-columns:1fr auto;gap:6px 14px;max-width:560px;font-variant-numeric:tabular-nums}
+.calc .tot{font-weight:700;border-top:1px solid var(--line);padding-top:6px}
+.filebar{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;flex-wrap:wrap}
+.filebar.ok{border-color:var(--good);background:var(--good-soft)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:1200px){.grid{grid-template-columns:320px minmax(0,1fr)} .grid>.right{grid-column:1/-1} .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){header{padding:12px 16px} main{padding:12px 16px} .grid{grid-template-columns:minmax(0,1fr)} .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .wa{height:420px} .feed,.tabbody{height:480px} .ev{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="mark">म</div><div>Munim AI<small>The AI-run accounting firm</small></div></div>
+  <div class="client"><b>Sharma Electronics</b> · <span class="mono" id="gstin"></span> · Nov 2026</div>
+  <span class="badge" id="mode"></span>
+  <div class="spacer"></div>
+  <button class="btn" id="theme" title="Toggle light/dark">Theme</button>
+  <button class="btn" id="reset">Reset</button>
+  <button class="btn primary" id="run">▶ Run November close</button>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <section class="steps" id="steps"></section>
+  <section class="grid">
+    <div class="panel">
+      <div class="wa-head"><div class="av">RS</div><div><b>Rajesh Sharma</b><small>Owner · WhatsApp</small></div></div>
+      <div class="wa" id="wa"></div>
+      <div class="chips">
+        <button class="chip" data-say="Rahul mera chhota bhai hai, usne udhaar diya tha">💬 "Rahul is my brother, it's a loan"</button>
+        <button class="chip" id="sendbill">📎 Send missing Bharat bill</button>
+      </div>
+      <form class="wa-in" id="waform">
+        <label class="btn sm" title="Attach a bill photo/PDF" style="display:grid;place-items:center">📎<input type="file" id="upl" hidden accept=".txt,.jpg,.jpeg,.png,.pdf,.webp"></label>
+        <input id="watext" placeholder="Message as the shop owner…" autocomplete="off">
+        <button class="btn primary sm">Send</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Agent activity <span class="count" id="evcount"></span></h3>
+      <div class="feed" id="feed"></div>
+    </div>
+    <div class="panel right">
+      <div class="tabs" id="tabs"></div>
+      <div class="tabbody" id="tabbody"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr = x => "₹" + Math.round(x || 0).toLocaleString("en-IN");
+const STEPS = [["intake","Intake"],["bookkeeping","Bookkeeping"],["reconciliation","Reconciliation"],["notices","Notices"],["review","CA routing"],["returns","Returns"],["comms","Client comms"]];
+const TABS = [["review","CA review"],["books","Books"],["recon","Reconciliation"],["returns","Returns"],["outbox","Outbox"]];
+let S = null, tab = "review", lastEv = 0, lastMsg = 0;
+try { tab = localStorage.getItem("munim.tab") || tab; } catch {}
+try { const t = localStorage.getItem("munim.theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),2200); }
+async function api(path, body, isForm){
+  const r = await fetch(path, {method: body===undefined?"GET":"POST",
+    headers: isForm?undefined:{"Content-Type":"application/json"}, body: isForm?body:(body===undefined?undefined:JSON.stringify(body))});
+  if(!r.ok){ const e = await r.json().catch(()=>({detail:r.statusText})); throw new Error(e.detail||r.statusText); }
+  return r.json();
+}
+
+function renderKpis(){
+  const r = S.returns?.summary, rc = S.recon?.summary;
+  const open = S.reviews.filter(x=>x.status==="open").length;
+  const docs = S.documents.length, dup = S.purchases.filter(p=>p.status==="duplicate").length;
+  const k = [
+    ["Documents processed", docs, dup?`${dup} duplicate caught`:"from WhatsApp + email",""],
+    ["ITC claimed", r?inr(r.itc):"–", r?`${inr(r.itc_pending_review)} awaiting CA`:"",""],
+    ["ITC recovered", rc?inr(S.itc_recovered):"–", "in 2B, client never sent the bill","good"],
+    ["ITC at risk", rc?inr(rc.itc_at_risk):"–", "supplier hasn't filed","warn"],
+    ["GST cash payable", r?inr(r.cash_payable):"–", r?`GSTR-3B due in ${r.days_to_due} days`:"","hero"],
+    ["Needs CA judgment", S.reviews.length?`${open} / ${S.reviews.length}`:"–", S.filed?`Filed · ${S.filed.arn}`:"everything else automated", open?"warn":"good"],
+  ];
+  $("#kpis").innerHTML = k.map(([l,v,s,c])=>`<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+}
+function renderSteps(){
+  const p = S.pipeline, done = new Set(p.steps_done), all = p.status==="done";
+  $("#steps").innerHTML = STEPS.map(([k,l])=>`<div class="step ${all||done.has(k)?"done":""} ${p.step===k?"active":""}"><span class="dot"></span>${l}</div>`).join("");
+}
+function renderWA(){
+  if (S.messages.length === lastMsg) return;
+  const el=$("#wa");
+  el.innerHTML = S.messages.length ? S.messages.map(m=>`<div class="msg ${m.from}">${m.from==="munim"?'<div class="who">Munim · your accountant</div>':""}${esc(m.text)}${m.attachments.length?`<div class="att">${m.attachments.map(a=>`<span>📄 ${esc(a)}</span>`).join("")}</div>`:""}</div>`).join("")
+    : `<div class="empty">The owner's WhatsApp chat with the firm.<br>Press <b>Run November close</b>.</div>`;
+  el.scrollTop = el.scrollHeight; lastMsg = S.messages.length;
+}
+function renderFeed(){
+  $("#evcount").textContent = S.events.length ? `${S.events.length} actions` : "";
+  if (S.events.length === lastEv) return;
+  const el=$("#feed");
+  el.innerHTML = S.events.length ? S.events.map(e=>`<div class="ev ${e.level}"><div class="ag">${esc(e.agent)}</div><div>${esc(e.text)}${e.engine==="claude"?'<span class="eng">Claude</span>':""}</div></div>`).join("")
+    : `<div class="empty">Seven agents run the month-end close: intake, bookkeeper, reconciler, notice handler, supervisor, compliance, client comms.</div>`;
+  el.scrollTop = el.scrollHeight; lastEv = S.events.length;
+}
+
+function renderTabs(){
+  const open = S.reviews.filter(x=>x.status==="open").length;
+  $("#tabs").innerHTML = TABS.map(([k,l])=>`<button class="tab ${tab===k?"on":""}" data-tab="${k}">${l}${k==="review"&&open?`<span class="n">${open}</span>`:""}</button>`).join("");
+  const b = $("#tabbody"), y = b.scrollTop;
+  b.innerHTML = ({review:vReview, books:vBooks, recon:vRecon, returns:vReturns, outbox:vOutbox})[tab]();
+  b.scrollTop = y;
+}
+function vReview(){
+  if(!S.reviews.length) return `<div class="empty">Items that need a chartered accountant's judgment appear here. Everything else is settled by the agents.</div>`;
+  const r = S.returns?.summary;
+  const bar = S.filed ? `<div class="filebar ok"><b>✅ Filed.</b> ARN <span class="mono">${S.filed.arn}</span> · ${esc(S.filed.challan)} · paid ${inr(S.filed.cash_paid)}</div>`
+    : `<div class="filebar ${r?.ready_to_file?"ok":""}"><div><b>${r?.ready_to_file?"Ready to file":"Sign-off needed"}</b><div class="s" style="color:var(--muted);font-size:12.5px">${r?.ready_to_file?"All judgment calls resolved.":`${r?.pending_reviews} open items block filing.`} Cash payable ${inr(r?.cash_payable)}</div></div><div class="spacer"></div><button class="btn sm" data-approveall ${S.reviews.some(x=>x.status==="open"&&x.recommended)?"":"disabled"}>Accept all ★ recommendations</button><button class="btn primary sm" data-file ${r?.ready_to_file?"":"disabled"}>File GSTR-1 + 3B</button></div>`;
+  const items = [...S.reviews].sort((a,b)=>(a.status==="open"?0:1)-(b.status==="open"?0:1));
+  return bar + items.map(it=>`<div class="card ${it.status}">
+    <div class="top"><span class="tag ${it.status==="resolved"?"ok":""}">${esc(it.type)}</span><span class="tag i">${esc(it.agent)}</span><span class="amt">${inr(it.amount)}</span></div>
+    <div class="t">${esc(it.title)}</div>
+    ${it.type==="Notice reply"?`<details><summary class="d" style="cursor:pointer">View drafted ASMT-11 reply</summary><pre>${esc(it.detail)}</pre></details>`:`<div class="d">${esc(it.detail)}</div>`}
+    <div class="why">🤖 ${esc(it.why)}</div>
+    <div class="opts">${it.options.map(o=>`<button class="opt ${o.key===it.recommended?"rec":""} ${o.key===it.decision?"chosen":""}" data-key="${esc(it.key)}" data-opt="${o.key}" ${it.status==="resolved"?"disabled":""}>${esc(o.label)}</button>`).join("")}</div>
+  </div>`).join("");
+}
+function vBooks(){
+  if(!S.purchases.length) return `<div class="empty">Purchase register appears after bookkeeping.</div>`;
+  const rows = S.purchases.map(p=>{
+    const st = p.status==="duplicate"?`<span class="pill p-bad">duplicate</span>`:!p.gstin_valid?`<span class="pill p-warn">GSTIN typo</span>`:!p.itc_eligible?`<span class="pill p-bad">ITC blocked</span>`:`<span class="pill p-ok">booked</span>`;
+    return `<tr><td>${esc(p.supplier)}<div class="mono" style="color:var(--muted)">${esc(p.invoice_no)} · ${esc(p.date)}</div></td><td>${esc(p.category)}</td><td class="n">${inr(p.taxable)}</td><td class="n">${inr(p.cgst+p.sgst+p.igst)}</td><td class="n">${Math.round(p.confidence*100)}%</td><td>${st}</td></tr>`;}).join("");
+  const sales = S.sales.map(s=>`<tr><td>${esc(s.customer)}<div class="mono" style="color:var(--muted)">${esc(s.invoice_no)}</div></td><td>${s.type}${s.gstin?` · POS ${s.pos}`:""}</td><td class="n">${inr(s.taxable)}</td><td class="n">${inr(s.igst+s.cgst+s.sgst)}</td></tr>`).join("");
+  const jr = S.journal.slice(-6).map(j=>`<tr><td class="mono">${esc(j.date)}</td><td>${esc(j.narration)}</td><td>${j.entries.map(e=>`${e.dr?"Dr":"&nbsp;&nbsp;Cr"} ${esc(e.account)} <b>${inr(e.dr||e.cr)}</b>`).join("<br>")}</td></tr>`).join("");
+  return `<div class="sec">Purchase register</div><table><tr><th>Supplier</th><th>Category</th><th class="n">Taxable</th><th class="n">GST</th><th class="n">Read conf.</th><th>Status</th></tr>${rows}</table>
+  <div class="sec">Sales register</div><table><tr><th>Customer</th><th>Type</th><th class="n">Taxable</th><th class="n">GST</th></tr>${sales}</table>
+  <div class="sec">Journal (latest)</div><table><tr><th>Date</th><th>Narration</th><th>Entries</th></tr>${jr}</table>`;
+}
+function vRecon(){
+  const r = S.recon; if(!r) return `<div class="empty">Books vs GSTR-2B and bank appear after reconciliation.</div>`;
+  const row = (s, cls, who, ref, amt, note) => `<tr><td><span class="pill ${cls}">${s}</span></td><td>${esc(who)}<div class="mono" style="color:var(--muted)">${esc(ref)}</div></td><td class="n">${inr(amt)}</td><td>${esc(note)}</td></tr>`;
+  const t = [
+    ...r.matched.map(m=>row("matched","p-ok",m.supplier,m.invoice_no,m.itc,"")),
+    ...r.mismatch.map(m=>row("mismatch","p-warn",m.supplier,m.invoice_no,m.books_itc,`2B shows ${inr(m.portal_itc)}`)),
+    ...r.gstin_fix.map(m=>row("GSTIN typo","p-warn",m.supplier,m.invoice_no,m.itc,`bill ${m.printed} → 2B ${m.portal}`)),
+    ...r.missing_in_2b.map(m=>row("not in 2B","p-bad",m.supplier,m.invoice_no,m.itc,"supplier hasn't filed GSTR-1")),
+    ...r.missing_in_books.map(m=>row("not in books","p-i",m.supplier,m.invoice_no,m.itc,"client never sent the bill")),
+  ].join("");
+  const bank = S.bank.map(b=>`<tr><td class="mono">${esc(b.date)}</td><td>${esc(b.narration)}</td><td class="n">${b.debit?"−"+inr(b.debit):"+"+inr(b.credit)}</td><td>${b.match?`<span class="pill ${b.match.type==="gstr2b_only"?"p-i":"p-ok"}">${esc(b.match.label)}</span>`:b.category?`<span class="pill p-i">${esc(b.category)}</span>`:`<span class="pill p-bad">unexplained</span>`}</td></tr>`).join("");
+  return `<div class="sec">Purchases vs GSTR-2B</div><table><tr><th>Result</th><th>Supplier</th><th class="n">ITC</th><th>Note</th></tr>${t}</table>
+  <div class="sec">Bank (HDFC current a/c) vs books</div><table><tr><th>Date</th><th>Narration</th><th class="n">Amount</th><th>Matched to</th></tr>${bank}</table>`;
+}
+function vReturns(){
+  const R = S.returns; if(!R) return `<div class="empty">GSTR-1 and GSTR-3B are prepared after reconciliation.</div>`;
+  const g = R.gstr3b, o = g.sup_details.osup_det, n = g.itc_elg.itc_net_4C, p = g.tax_pmt, s = R.summary;
+  const tri = x => `${inr(x.iamt)} / ${inr(x.camt)} / ${inr(x.samt)}`;
+  const led = R.itc_ledger.map(r=>`<tr><td>${esc(r.supplier)}<div class="mono" style="color:var(--muted)">${esc(r.ref)}</div></td><td class="n">${inr(r.available.igst+r.available.cgst+r.available.sgst)}</td><td>${r.pending?'<span class="pill p-warn">awaiting CA</span>':r.claim?'<span class="pill p-ok">claimed</span>':r.blocked?'<span class="pill p-bad">blocked</span>':'<span class="pill p-i">not claimed</span>'}</td><td>${esc(r.note)}</td></tr>`).join("");
+  return `<div class="sec">GSTR-3B · November 2026 · due ${esc(s.due_gstr3b)}</div>
+  <div class="calc"><span>3.1(a) Outward taxable value</span><span>${inr(o.txval)}</span>
+  <span>Output tax (IGST / CGST / SGST)</span><span>${tri(o)}</span>
+  <span>4(C) Net ITC (IGST / CGST / SGST)</span><span>${tri(n)}</span>
+  ${Object.entries(p.utilisation).map(([k,v])=>`<span style="color:var(--muted)">&nbsp;&nbsp;set-off ${k.toUpperCase().replace("->"," → ")}</span><span style="color:var(--muted)">${inr(v)}</span>`).join("")}
+  <span class="tot">Cash payable (IGST / CGST / SGST)</span><span class="tot">${inr(p.cash_total)}</span>
+  <span style="color:var(--muted)"></span><span style="color:var(--muted)">${inr(p.cash_payable.igst)} / ${inr(p.cash_payable.cgst)} / ${inr(p.cash_payable.sgst)}</span></div>
+  <div style="margin:12px 0;display:flex;gap:8px"><a class="btn sm" href="/api/export/gstr1">⬇ GSTR-1 JSON</a><a class="btn sm" href="/api/export/gstr3b">⬇ GSTR-3B JSON</a></div>
+  <div class="sec">ITC ledger</div><table><tr><th>Supplier</th><th class="n">ITC</th><th>Status</th><th>Basis</th></tr>${led}</table>
+  <div class="sec">GSTR-1 · B2B</div><table><tr><th>Customer GSTIN</th><th>Invoices</th><th class="n">Taxable</th></tr>${R.gstr1.b2b.map(b=>`<tr><td class="mono">${esc(b.ctin)}</td><td>${b.inv.map(i=>esc(i.inum)).join(", ")}</td><td class="n">${inr(b.inv.reduce((a,i)=>a+i.txval,0))}</td></tr>`).join("")}</table>`;
+}
+function vOutbox(){
+  if(!S.outbox.length) return `<div class="empty">Messages the firm sends on the client's behalf: supplier reminders, notice replies.</div>`;
+  return S.outbox.map(o=>`<div class="card"><div class="top"><span class="tag i">${esc(o.channel)}</span><b>${esc(o.to)}</b><span class="amt"><span class="pill p-ok">${esc(o.status)}</span></span></div><div class="d">${esc(o.text.length>400?o.text.slice(0,400)+"…":o.text)}</div></div>`).join("");
+}
+
+function render(){
+  $("#gstin").textContent = S.client.gstin;
+  const m = $("#mode"); m.className = "badge " + (S.llm_mode==="claude"?"b-claude":"b-rules");
+  m.textContent = S.llm_mode==="claude" ? "Agents: Claude" : "Agents: offline rules";
+  $("#run").disabled = S.pipeline.status==="running";
+  $("#run").textContent = S.pipeline.status==="running" ? "Running…" : S.pipeline.status==="done" ? "↻ Re-run close" : "▶ Run November close";
+  renderKpis(); renderSteps(); renderWA(); renderFeed(); renderTabs();
+}
+let sig = "";
+async function poll(){
+  try{
+    const s = await api("/api/state");
+    const n = JSON.stringify([s.events.length, s.messages.length, s.reviews.map(r=>r.status), s.pipeline, s.filed, s.purchases.length, s.llm_mode]);
+    S = s; if (n !== sig) { sig = n; render(); }
+  }catch(e){ console.warn(e); }
+  setTimeout(poll, S?.pipeline.status==="running" ? 400 : 1500);
+}
+
+document.addEventListener("click", async e=>{
+  const t = e.target.closest("button,[data-tab]"); if(!t) return;
+  try{
+    if(t.dataset.tab){ tab=t.dataset.tab; try{localStorage.setItem("munim.tab",tab)}catch{}; renderTabs(); return; }
+    if(t.dataset.key){ await api("/api/decide",{key:t.dataset.key, option:t.dataset.opt}); toast("Decision recorded · return recomputed"); }
+    if(t.hasAttribute("data-approveall")){ for(const r of S.reviews.filter(x=>x.status==="open"&&x.recommended)) await api("/api/decide",{key:r.key, option:r.recommended}); toast("Recommendations accepted"); }
+    if(t.hasAttribute("data-file")){ const f = await api("/api/file",{}); toast("Filed · ARN "+f.arn); }
+    if(t.dataset.say){ await api("/api/chat",{text:t.dataset.say}); }
+    if(t.id==="sendbill"){ const txt = await fetch("/static/sample_bharat_bill.txt").then(r=>r.text()); const fd=new FormData(); fd.append("file", new Blob([txt],{type:"text/plain"}), "IMG-20261129-WA0007.txt"); await api("/api/upload",fd,true); }
+    if(t.id==="run"){ lastEv=lastMsg=0; await api("/api/run",{}); }
+    if(t.id==="reset"){ lastEv=lastMsg=0; await api("/api/reset",{}); }
+    if(t.id==="theme"){ const d=document.documentElement; const cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); d.dataset.theme=cur==="dark"?"light":"dark"; try{localStorage.setItem("munim.theme",d.dataset.theme)}catch{} }
+    sig=""; const s = await api("/api/state"); S=s; render();
+  }catch(err){ toast(err.message); }
+});
+$("#waform").addEventListener("submit", async e=>{
+  e.preventDefault(); const v=$("#watext").value.trim(); if(!v) return; $("#watext").value="";
+  try{ await api("/api/chat",{text:v}); sig=""; }catch(err){ toast(err.message); }
+});
+$("#upl").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f) return; const fd=new FormData(); fd.append("file",f);
+  try{ await api("/api/upload",fd,true); toast("Uploaded "+f.name); sig=""; }catch(err){ toast(err.message); } e.target.value="";
+});
+poll();
+</script>
+</body>
+</html>

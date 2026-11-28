@@ -1,0 +1,15 @@
+HOTEL SHREYAS
+Apte Road, Pune
+GSTIN: 27AAKFH6620B1ZN
+TAX INVOICE                     Inv No: HS/R/88412
+Date: 21-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  Lunch - staff party          HSN 9963  1 x 3,200.00 = 3,200.00
+-------------------------------------------------
+Taxable Value : 3,200.00
+CGST @ 2% : 80.00
+SGST @ 2% : 80.00
+GRAND TOTAL   : 3,360.00
+Thank you for your business!

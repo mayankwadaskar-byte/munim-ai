@@ -1,0 +1,9 @@
+invoice_no,date,customer,customer_gstin,hsn,taxable_value,gst_rate
+SE/26-27/0211,03-11-2026,Patil Home Appliances,27ABMPP5521C1ZQ,8528,180000,18
+SE/26-27/0212,09-11-2026,Goa Electro Mart,30AAEFG3312K1ZX,8504,95000,18
+SE/26-27/0213,15-11-2026,Mehta Enterprises,27AAHFM7765J1ZO,8544,60000,18
+SE/26-27/0214,22-11-2026,Rao Digital,36AARFR2290E1ZZ,8516,75000,18
+POS-W1,07-11-2026,Counter sales week 1,,8528,52000,18
+POS-W2,14-11-2026,Counter sales week 2,,8504,61000,18
+POS-W3,21-11-2026,Counter sales week 3,,8516,47000,18
+POS-W4,30-11-2026,Counter sales week 4,,8544,50000,18

@@ -1,0 +1,17 @@
+GOVERNMENT OF MAHARASHTRA - GOODS AND SERVICES TAX DEPARTMENT
+FORM GST ASMT-10   [See rule 99(1)]
+Reference No: ZD2710260098431      Date: 21-11-2026
+To: SHARMA ELECTRONICS   GSTIN: 27AAPFS4821K1ZP
+Tax Period: August 2026
+
+Notice for intimating discrepancies in the return after scrutiny
+
+On scrutiny of returns filed for the above period, the following discrepancy is noticed:
+  Output tax declared in GSTR-1 : Rs 1,02,300.00
+  Output tax declared in GSTR-3B: Rs   96,900.00
+  Short payment of tax          : Rs    5,400.00
+
+You are requested to explain the reasons for the discrepancy within 30 days from the
+date of this notice, failing which proceedings in accordance with law may be initiated.
+
+Proper Officer, Ward 14, Pune

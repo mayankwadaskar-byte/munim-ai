@@ -1,0 +1,15 @@
+OM SAI TRADERS
+Dwarka, Nashik
+GSTIN: 27ADQPT3345L1ZT
+TAX INVOICE                     Inv No: OST/77
+Date: 18-11-2026
+Bill To: SHARMA ELECTRONICS, Shop 14, Laxmi Road, Pune 411002
+GSTIN: 27AAPFS4821K1ZP
+-------------------------------------------------
+  Room Heater 2000W            HSN 8516  18 x 1,300.00 = 23,400.00
+-------------------------------------------------
+Taxable Value : 23,400.00
+CGST @ 9% : 2,106.00
+SGST @ 9% : 2,106.00
+GRAND TOTAL   : 27,612.00
+Thank you for your business!
